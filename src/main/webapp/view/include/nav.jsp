@@ -10,9 +10,9 @@
 		<c:choose>
 			
 			<c:when test="${empty sessionScope.signinedAdminId}">
-				<a href="${pageContext.request.contextPath}/signin_form.mem">로그인</a>
-				&nbsp;&nbsp; | &nbsp;&nbsp;
 				<a href="${pageContext.request.contextPath}/signup_form.mem">회원가입</a>
+				&nbsp;&nbsp; | &nbsp;&nbsp;
+				<a href="${pageContext.request.contextPath}/signin_form.mem">로그인</a>
 				&nbsp;&nbsp; | &nbsp;&nbsp;
 			</c:when>
 			

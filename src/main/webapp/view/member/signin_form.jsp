@@ -21,6 +21,7 @@
 		<div class="section_wrap">
 			
 			<h1>SIGNIN FORM</h1>
+			<br>
 			
 			<form 
 				action="<%= request.getContextPath() %>/signin_confirm.mem" 
@@ -30,8 +31,9 @@
 				<input class="basic_input" type="text" name="memId" placeholder="Input member ID!!">
 				<br> 
 				<input class="basic_input" type="password" name="memPw" placeholder="Input member PW!!">
-				<br>
+				<br><br>
 				<input class="basic_button" type="button" value="SIGN IN" onclick="signinForm();">
+				 &nbsp; &nbsp;
 				<input class="basic_button" type="reset" value="RESET">
 			</form>
 			

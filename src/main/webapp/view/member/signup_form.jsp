@@ -21,6 +21,7 @@
 		<div class="section_wrap">
 			
 			<h1>SIGNUP FORM</h1>
+			<br>
 			
 			<form 
 				action="<%= request.getContextPath() %>/signup_confirm.mem" 
@@ -34,9 +35,10 @@
 				<input class="basic_input" type="email" name="memMail" placeholder="Input new member MAIL!!">
 				<br> 
 				<input class="basic_input" type="text" name="memPhone" placeholder="Input new member PHONE!!">
-				<br>
-				<input class="basic_input_button" type="button" value="SIGN UP" onclick="signupForm();">
-				<input class="basic_input_button" type="reset" value="RESET">
+				<br><br>
+				<input class="basic_button" type="button" value="SIGN UP" onclick="signupForm();">
+				&nbsp; &nbsp;
+				<input class="basic_button" type="reset" value="RESET">
 			</form>
 			
 		</div>
