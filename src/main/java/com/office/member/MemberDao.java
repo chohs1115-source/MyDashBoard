@@ -172,6 +172,7 @@ public class MemberDao implements DatabaseInfo {
 	}
 
 	public int update(MemberDto memberDto) {
+		
 		Connection conn = null;
 		PreparedStatement pstmt = null;
 		int result = -1;
@@ -219,5 +220,46 @@ public class MemberDao implements DatabaseInfo {
 		
 		return result;
 		
+	}
+
+	public int deleteMemberDtoByMemId(String memId) {
+		
+        Connection conn = null;
+        PreparedStatement pstmt = null;
+        int result = -1;
+        
+        try {
+            
+        	Class.forName(DRIVER);
+        	
+            conn = DriverManager.getConnection(URL, USERNAME, PASSWORD); 
+            
+            String sql = "delete from "
+            			+ 	"tbl_member "
+            			+ "WHERE "
+            			+ 	"memId = ?";
+            
+            pstmt = conn.prepareStatement(sql);
+            
+            pstmt.setString(1, memId);
+            
+            result = pstmt.executeUpdate();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            
+        } finally {
+        	
+            try {
+            	
+                if (pstmt != null) pstmt.close();
+                if (conn != null) conn.close();
+                
+            } catch (Exception e) {
+            	
+                e.printStackTrace();
+            }
+        }
+        return result;
 	}
 }

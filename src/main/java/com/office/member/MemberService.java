@@ -97,5 +97,14 @@ public class MemberService {
 		return result;
 		
 	}
+
+	public void deleteMemberDto(HttpServletRequest request, HttpServletResponse response) {
+		
+		String memId = request.getParameter("memId");
+		
+		int deletedMemberDto = memberDao.deleteMemberDtoByMemId(memId);
+		
+		request.setAttribute("deletedMemberDto", deletedMemberDto);
+	}
 	
 }

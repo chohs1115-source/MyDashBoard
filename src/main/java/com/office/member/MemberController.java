@@ -107,7 +107,24 @@ public class MemberController extends HttpServlet {
 			}
 			
 			break;
-
+			
+		case "/delete_form.mem":
+			
+			memberService = new MemberService(new MemberDao());
+			memberService.deleteMemberDto(request, response);
+			
+			nextPage = generateView("delete_form");
+			
+			break;
+			
+		case "/delete_confirm.mem":
+			
+			System.out.println("[MemberController] DELETE SUCCESS!!");
+			request.getSession().invalidate();
+			nextPage = "/";
+			
+			break;
+			
 		}
 		
 		RequestDispatcher dispatcher = request.getRequestDispatcher(nextPage);

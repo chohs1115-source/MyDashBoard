@@ -19,9 +19,10 @@
 			<c:otherwise>
 				<a href="${pageContext.request.contextPath}/signout_confirm.mem">로그아웃</a>
 				&nbsp;&nbsp; | &nbsp;&nbsp;
-				<a href="${pageContext.request.contextPath}/modify.mem">수정</a>
+				<a href="${pageContext.request.contextPath}/modify.mem">회원정보 수정</a>
 				&nbsp;&nbsp; | &nbsp;&nbsp;
-
+				<a href="${pageContext.request.contextPath}/delete.mem">회원 탈퇴</a>
+				&nbsp;&nbsp; | &nbsp;&nbsp;
 			</c:otherwise>
 			
 		</c:choose>

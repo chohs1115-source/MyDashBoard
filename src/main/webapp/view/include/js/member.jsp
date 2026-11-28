@@ -72,4 +72,9 @@
 		}
 	}
 	
+	const deleteForm = () => {
+		alert('Delete data!!');
+		form.submit();
+	}
+	
 </script>
