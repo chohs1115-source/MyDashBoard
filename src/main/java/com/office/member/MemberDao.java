@@ -109,7 +109,7 @@ public class MemberDao implements DatabaseInfo {
 		
 	}
 
-	public MemberDto selectMemberByMemId(String id) {
+	public MemberDto selectMemberDtoByMemId(String id) {
 		
 		Connection conn = null;
 		PreparedStatement pstmt = null;
@@ -135,17 +135,15 @@ public class MemberDao implements DatabaseInfo {
 			
 			rs = pstmt.executeQuery();
 			
-			// 7. 데이터 추출
 			while (rs.next()) {
-				int memNo = rs.getInt("memNo");
 				String memId = rs.getString("memId");
 				String memPw = rs.getString("memPw");
 				String memMail = rs.getString("memMail");
 				String memPhone = rs.getString("memPhone");
-				String memRegDate = rs.getString("memRegDate");
-				String memModDate = rs.getString("memModDate");
+//				String memRegDate = rs.getString("memRegDate");
+//				String memModDate = rs.getString("memModDate");
 				
-				MemberDto dto = new MemberDto(memNo, memId, memPw, memMail, memPhone, memRegDate, memModDate);
+				MemberDto dto = new MemberDto(memId, memPw, memMail, memPhone);
 				
 				memberDtos.add(dto);
 				
@@ -173,4 +171,53 @@ public class MemberDao implements DatabaseInfo {
 		
 	}
 
+	public int update(MemberDto memberDto) {
+		Connection conn = null;
+		PreparedStatement pstmt = null;
+		int result = -1;
+		
+		try {
+			
+			Class.forName(DRIVER);
+			
+			conn = DriverManager.getConnection(URL, USERNAME, PASSWORD);
+			
+			String sql =  "update "
+						+ 	"tbl_member "
+						+ "set "
+						+ 	"memPw 		= ?, "
+						+ 	"memMail 		= ?, "
+						+ 	"memPhone 		= ?, "
+						+ "where "
+						+ 	"memId = ?";
+			
+			pstmt = conn.prepareStatement(sql);
+			
+			pstmt.setString(1, memberDto.getMemId());
+			pstmt.setString(2, memberDto.getMemPw());
+			pstmt.setString(3, memberDto.getMemMail());
+			pstmt.setString(4, memberDto.getMemPhone());
+			
+			result = pstmt.executeUpdate();
+			
+		} catch (Exception e) {
+			e.printStackTrace();
+			
+		} finally {
+			
+			try {
+				
+				if (pstmt != null) pstmt.close();
+				if (conn != null) conn.close();
+				
+			} catch (Exception e2) {
+				e2.printStackTrace();
+				
+			}
+			
+		}
+		
+		return result;
+		
+	}
 }

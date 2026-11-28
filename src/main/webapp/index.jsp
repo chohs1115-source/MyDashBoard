@@ -18,7 +18,7 @@
 	<section>
 		<div class="section_wrap">
 			<h1>
-				HOME.
+				WELCOME DASHBOARD!!
 			</h1>
 		</div>
 	</section>

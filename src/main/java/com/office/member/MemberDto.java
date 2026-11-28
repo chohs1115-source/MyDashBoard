@@ -2,7 +2,6 @@ package com.office.member;
 
 public class MemberDto {
 
-	private int memNo;
 	private String memId;
 	private String memPw;
 	private String memMail;
@@ -12,9 +11,8 @@ public class MemberDto {
 	
 	public MemberDto() { }
 
-	public MemberDto(int memNo, String memId, String memPw, 
+	public MemberDto(String memId, String memPw, 
 			String memMail, String memPhone, String memRegDate, String memModDate) {
-		this.memNo = memNo;
 		this.memId = memId;
 		this.memPw = memPw;
 		this.memMail = memMail;
@@ -28,14 +26,6 @@ public class MemberDto {
 		this.memPw = memPw;
 		this.memMail = memMail;
 		this.memPhone = memPhone;
-	}
-
-	public int getMemNo() {
-		return memNo;
-	}
-
-	public void setMemNo(int memNo) {
-		this.memNo = memNo;
 	}
 
 	public String getMemId() {

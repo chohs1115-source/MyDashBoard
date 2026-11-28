@@ -83,6 +83,30 @@ public class MemberController extends HttpServlet {
 			nextPage = "/";
 			
 			break;
+			
+		case "/modify.mem":
+			
+			memberService = new MemberService(new MemberDao());
+			memberService.selectMemberDto(request, response);
+			
+			nextPage = generateView("modify_form");
+			
+			break;
+			
+		case "/modify_confirm.mem":
+			
+			memberService = new MemberService(new MemberDao());
+			int resultForModify = memberService.modify(request, response);
+			
+			if (resultForModify > 0 ) {
+				System.out.println("[MemberController] MODIFY SUCCESS!!");
+				
+				nextPage = generateView("modify_result");
+			} else {
+				System.out.println("[MemberController] MODIFY FAIL!!");
+			}
+			
+			break;
 
 		}
 		

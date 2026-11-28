@@ -58,4 +58,18 @@
 		
 	} 
 	
+	const modifyForm = () => {
+		console.log("modifyForm() CALLED!!");
+		
+		let form = document.modify_form;
+		alert('Change only the data you want to modify');
+		if (form.memPw.value !== '' || form.memMail.value !== '' || form.Phone.value === '') {
+			form.submit();
+			
+		} else {
+			alert('Please Change data!!');
+			
+		}
+	}
+	
 </script>

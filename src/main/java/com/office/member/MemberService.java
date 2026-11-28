@@ -48,7 +48,7 @@ public class MemberService {
 		String memId = request.getParameter("memId");
 		String memPw = request.getParameter("memPw");
 		
-		MemberDto selectedMemberDto = memberDao.selectMemberByMemId(memId);
+		MemberDto selectedMemberDto = memberDao.selectMemberDtoByMemId(memId);
 		
 		if (selectedMemberDto != null && selectedMemberDto.getMemPw().equals(memPw)) {
 			System.out.println("[MemberService] SIGNIN SUCCESS!!");
@@ -58,6 +58,43 @@ public class MemberService {
 		} 
 		
 		return null;
+		
+	}
+
+	public void selectMemberDto(HttpServletRequest request, HttpServletResponse response) {
+		
+//        int memNo = Integer.parseInt(request.getParameter("MemNo"));
+		String memId = request.getParameter("memId");
+		
+		MemberDto selectedMemberDto = memberDao.selectMemberDtoByMemId(memId);
+		
+		request.setAttribute("selectedMemberDto", selectedMemberDto);
+		
+	}
+
+	public int modify(HttpServletRequest request, HttpServletResponse response) {
+		
+//		int MemNo = Integer.parseInt(request.getParameter("memNo"));
+		String memId = request.getParameter("memId");
+		String memPw = request.getParameter("memPw");
+		String memMail = request.getParameter("memMail");
+		String memPhone = request.getParameter("memPhone");
+		
+		MemberDto memberDto = new MemberDto(memId, memPw, memMail, memPhone);
+		
+		memberDto.setMemId(memId);
+		
+		int result = memberDao.update(memberDto);
+		
+		if (result > 0) {
+			System.out.println("[MemberService] MODIFY SUCCESS!!");
+			
+		} else {
+			System.out.println("[MemberService] MODIFY FAIL!!");
+			
+		}
+		
+		return result;
 		
 	}
 	
