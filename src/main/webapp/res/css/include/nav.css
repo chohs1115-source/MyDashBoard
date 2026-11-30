@@ -1,13 +1,36 @@
 nav {
-	border-bottom: 1px solid #dadada;
-	background-color: rgba(200, 200, 200, .1);
-	margin-bottom: 100px;
+	box-sizing: border-box;
+	margin: 0;
 }
 
 nav div.nav_wrap {
-	width: 1000px;
-	height: 50px;
-	line-height: 50px;
-	text-align: right;
-	margin: 0 auto;
+	
+	display: flex;
+	align-items: flex-start;
+	min-height: 100vh;
+}
+
+.menu, .subMenu{
+	width: 200px;
+	min-height: 100vh;
+	flex-shrink: 0;
+	background-color: #333;
+}
+
+.menu ul {
+	list-style: none;
+	padding: 0;
+}
+
+.menu a {
+	display: block;
+	padding: 15px;
+	color: #fff;
+	text-decoration: none;
+}
+
+main {
+	flex: 1;
+	min-width: 0;
+	padding: 20px;
 }

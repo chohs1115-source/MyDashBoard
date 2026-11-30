@@ -4,16 +4,36 @@
 <link href="./res/css/include/nav.css" rel="stylesheet" type="text/css">
 <nav>
 	<div class="nav_wrap">
+	
+		<!-- 네비게이션 -->
+	
 		<a href="<%= request.getContextPath() %>/">홈</a>
-		&nbsp;&nbsp; | &nbsp;&nbsp;
 		
 		<c:choose>
 			
-			<c:when test="${empty sessionScope.signinedAdminId}">
-				<a href="${pageContext.request.contextPath}/signup_form.mem">회원가입</a>
-				&nbsp;&nbsp; | &nbsp;&nbsp;
-				<a href="${pageContext.request.contextPath}/signin_form.mem">로그인</a>
-				&nbsp;&nbsp; | &nbsp;&nbsp;
+			<c:when test="${empty sessionScope.signinedMemId}">
+				<ul class="menu">
+				
+					<li>
+						<a>회원가입 &nbsp;|</a> 
+						<ul class="subMenu">
+							<li>
+								<a href="${pageContext.request.contextPath}/signup_form.mem">회원가입</a>
+							</li>
+						</ul>
+					</li>
+					
+					<li>
+						<a>회원가입 &nbsp;|</a> 
+						<ul class="subMenu">
+							<li>
+							<a href="${pageContext.request.contextPath}/signin_form.mem">로그인</a>
+							</li>
+						</ul>	
+					</li>
+					
+				</ul>	
+				
 			</c:when>
 			
 			<c:otherwise>
@@ -26,6 +46,12 @@
 			</c:otherwise>
 			
 		</c:choose>
+		
+		<!-- 화면별 컨텐츠 -->
+		<main>
+			<jsp:include page="/view/member/${contentPage}" />
+		</main>
+		
 		
 	</div>
 </nav>

@@ -1,8 +1,9 @@
 section {
-	height: 200px;
+	height: 400px;
 }
 
 section div.section_wrap {
 	margin: 0 auto;
+	padding-top: 200px;
 	text-align: center;
 }
